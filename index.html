@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu Đề tài NCKH - Panel FOTON 4JB1</title>
+    <style>
+        /* --- CSS GIAO DIỆN (STYLING) --- */
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #f8f9fa;
+            --text-color: #333;
+            --accent-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+        }
+
+        header {
+            background: linear-gradient(135deg, #003366, #0056b3);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Thanh menu điều hướng cố định */
+        nav {
+            background-color: #333;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Bố cục nội dung chính */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            scroll-margin-top: 70px; /* Tạo khoảng trống khi cuộn đến chương */
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #003366;
+        }
+
+        /* --- HIỆU ỨNG TƯƠNG TÁC HÌNH ẢNH (HOVER CAPTION) --- */
+        .image-container {
+            position: relative;
+            max-width: 500px;
+            margin: 20px auto;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .image-container img {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        /* Khi di chuột vào, hình ảnh phóng to nhẹ */
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Phần chú thích ẩn đi mặc định */
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 51, 102, 0.85);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 500;
+            transform: translateY(100%); /* Đẩy xuống dưới để giấu đi */
+            transition: transform 0.4s ease;
+        }
+
+        /* Khi di chuột vào container, hiện chú thích lên */
+        .image-container:hover .image-caption {
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 50px;
+        }
+
+        /* Hỗ trợ cuộn mượt mà */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Nghiên Cứu Khoa Học</h1>
+        <p>THIẾT KẾ, CHẾ TẠO PANEL HỆ THỐNG ĐIỀU KHIỂN VÀ GIÁM SÁT TẠI CHỖ ĐỘNG CƠ FOTON 4JB1</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a onclick="scrollToSection('modau')">Mở Đầu</a></li>
+            <li><a onclick="scrollToSection('chuong1')">Chương 1</a></li>
+            <li><a onclick="scrollToSection('chuong2')">Chương 2</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <section id="modau">
+            <h2>MỞ ĐẦU</h2>
+            <h3>1. Tính cấp thiết của đề tài</h3>
+            <p>Hiện nay, phòng thực hành H20 của Khoa Cơ điện đã được trang bị tổ hợp động cơ Diesel lai máy phát FOTON 4JB1 nhưng chưa có Panel hệ thống điều khiển và giám sát tại chỗ, gây khó khăn cho việc huấn luyện thực hành sát với thực tế trên tàu.</p>
+            <h3>2. Mục đích nghiên cứu</h3>
+            <p>Thiết kế, chế tạo và lắp đặt Panel hệ thống điều khiển, giám sát tại chỗ đối với động cơ Diesel FOTON 4JB1, phục vụ nghiên cứu và học tập cho học viên chuyên ngành Cơ điện.</p>
+        </section>
+
+        <section id="chuong1">
+            <h2>CHƯƠNG 1: CƠ SỞ LÝ THUYẾT VÀ THIẾT KẾ PANEL</h2>
+            <h3>1.1 Đặc tính kỹ thuật động cơ FOTON 4JB1</h3>
+            <p>Động cơ diesel, thẳng hàng, làm mát cưỡng bức bằng nước, 4 kỳ với tốc độ định mức 1500 - 1800 vòng/phút.</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600" alt="Động cơ FOTON 4JB1">
+                <div class="image-caption">Hình 1.1. Mô phỏng khối động cơ FOTON 4JB1 trong nghiên cứu</div>
+            </div>
+
+            <h3>1.2 Sử dụng SmartGen DGT6120N làm bộ điều khiển trung tâm</h3>
+            <p>SmartGen DGT6120N là bộ điều khiển tự động tích hợp LCD màn hình hiển thị đa thông số về tốc độ, áp suất dầu bôi trơn, nhiệt độ nước làm mát, hỗ trợ truyền thông Modbus RTU mạnh mẽ.</p>
+
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?q=80&w=600" alt="Bộ điều khiển SmartGen">
+                <div class="image-caption">Hình 1.2. Giao diện mặt trước và sau của bộ điều khiển SmartGen DGT6120N</div>
+            </div>
+        </section>
+
+        <section id="chuong2">
+            <h2>CHƯƠNG 2: KẾT QUẢ XÂY DỰNG PANEL VÀ THỬ NGHIỆM</h2>
+            <p>Quá trình hiện thực hóa các bản vẽ thiết kế thành sản phẩm thực tế được triển khai và hoàn thiện trực tiếp tại phòng thực hành H20 khoa Cơ Điện.</p>
+            
+            <div class="image-container">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=600" alt="Hệ thống Panel thực tế">
+                <div class="image-caption">Hình 2.1. Tổng thể hệ thống Panel điều khiển sau khi lắp ráp hoàn thiện</div>
+            </div>
+            
+            <p>Kết quả chạy thử nghiệm thực tế cho thấy hệ thống vận hành ổn định, các chức năng giám sát thông số analog và số hóa các ngưỡng bảo vệ an toàn hoạt động cực kỳ chính xác.</p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Đề tài Nghiên cứu Khoa học - Khoa Cơ Điện</p>
+    </footer>
+
+    <script>
+        // Hàm xử lý sự kiện nhấp vào chương để cuộn trang mượt mà
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
